@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+language: "en-US"
+tone_instructions: "Be concise and actionable. Skip preamble. State the issue, explain why it matters, and give a concrete fix. No filler phrases."
+early_access: true
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  high_level_summary_in_walkthrough: false
+  collapse_walkthrough: false
+  sequence_diagrams: true
+  review_status: true
+  commit_status: true
+  estimate_code_review_effort: true
+  assess_linked_issues: true
+  related_issues: true
+  related_prs: true
+  suggested_labels: true
+  auto_apply_labels: false
+  suggested_reviewers: true
+  poem: false
+  abort_on_close: true
+  disable_cache: false
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 0
+    drafts: false
+    ignore_title_keywords:
+      - "WIP"
+      - "DO NOT MERGE"
+      - "DRAFT"
+
+  path_filters:
+    - "!**/__pycache__/**"
+    - "!**/*.pyc"
+    - "!**/.venv/**"
+    - "!**/uv.lock"
+    - "!**/.ruff_cache/**"
+
+  path_instructions:
+    - path: "tests/**/*.py"
+      instructions: |
+        Review as pytest test code. Check for:
+        - Test names describe the scenario and expected outcome
+        - Fixtures are used for shared setup; no copy-paste setup blocks
+        - Assertions are specific; avoid assert response is not None without checking content
+        - External HTTP calls and DB writes are mocked or use fixtures, not live services
+        - Each test covers one logical behavior
+        - No hardcoded credentials or PII in test data
+    - path: "**/*.py"
+      instructions: |
+        General Python review guidelines:
+        - Python {{ python_version }}; use modern syntax (f-strings, union types with |)
+        - Google-style docstrings required on all public functions, classes, and methods
+        - Type annotations required on all function signatures
+        - Ruff is the linter/formatter; do not suggest style changes that conflict with ruff defaults
+        - uv manages dependencies; do not suggest pip or poetry commands
+        - No mutable default arguments
+        - Raise specific exceptions with descriptive messages; avoid bare except
+        - Environment variables loaded via os.getenv; never hardcoded secrets
+
+  finishing_touches:
+    docstrings:
+      enabled: true
+    unit_tests:
+      enabled: true
+
+  pre_merge_checks:
+    docstrings:
+      mode: "warning"
+      threshold: 80
+    title:
+      mode: "warning"
+    description:
+      mode: "warning"
+
+  tools:
+    ruff:
+      enabled: true
+    pylint:
+      enabled: false
+    flake8:
+      enabled: false
+    semgrep:
+      enabled: true
+    gitleaks:
+      enabled: true
+    trivy:
+      enabled: true
+    shellcheck:
+      enabled: true
+    actionlint:
+      enabled: true
+    yamllint:
+      enabled: true
+    hadolint:
+      enabled: true
+    dotenvLint:
+      enabled: true
+
+chat:
+  auto_reply: true
+  art: false
+
+knowledge_base:
+  opt_out: false
+  web_search:
+    enabled: true
+  learnings:
+    scope: "auto"
+  issues:
+    scope: "local"
+  pull_requests:
+    scope: "local"
+
+code_generation:
+  docstrings:
+    language: "en-US"
+    path_instructions:
+      - path: "**/*.py"
+        instructions: |
+          Use Google-style docstrings. Include Args, Returns, and Raises sections where applicable.
+          Keep descriptions concise and precise.
+  unit_tests:
+    path_instructions:
+      - path: "**/*.py"
+        instructions: |
+          Generate pytest tests. Use fixtures for shared setup.
+          Use pytest-asyncio for async functions.
+          Name tests test_<function>_<scenario>_<expected_outcome>.

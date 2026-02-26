@@ -1,0 +1,32 @@
+# {{ project_name }}
+
+{{ project_description }}
+
+## Setup
+
+```bash
+uv sync --dev
+```
+
+## Development
+
+```bash
+make verify    # Lint + format check + type check
+make fix       # Auto-fix lint and format issues
+make test      # Run tests
+make test-cov  # Run tests with coverage
+```
+{%- if include_cli %}
+
+## CLI
+
+```bash
+uv run {{ project_slug }} --help
+```
+{%- endif %}
+{%- if license != "Proprietary" %}
+
+## License
+
+{{ license }}
+{%- endif %}

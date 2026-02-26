@@ -1,0 +1,9 @@
+# Gitleaks configuration — allowlist test fixtures and examples
+
+[allowlist]
+description = "Allow test fixtures and example values"
+paths = [
+    '''tests/fixtures/.*''',
+    '''tests/data/.*''',
+    '''.env.example''',
+]

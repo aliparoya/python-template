@@ -1,0 +1,41 @@
+# {{ project_name }}
+
+{{ project_description }}
+
+## Commands
+
+```bash
+uv sync --dev              # Install dependencies
+make verify                # Lint + format check + type check
+make fix                   # Auto-fix lint and format issues
+make test                  # Run tests
+make test-cov              # Run tests with coverage
+uv run ruff check .        # Lint only
+uv run ruff format .       # Format only
+uv run pytest              # Test only
+```
+{%- if include_cli %}
+
+```bash
+uv run {{ project_slug }} --help   # CLI usage
+```
+{%- endif %}
+
+## Structure
+
+```
+src/{{ project_slug }}/    # Source code
+tests/                     # Test suite
+{%- if include_docs %}
+docs/                      # Documentation (MkDocs)
+{%- endif %}
+```
+
+## Conventions
+
+- Python {{ python_version }}, managed with uv
+- Ruff for linting and formatting (line-length 100)
+- Google-style docstrings on all public functions, classes, and methods
+- Type annotations on all function signatures
+- pytest with asyncio_mode = "auto"
+- prek for pre-commit hook management
