@@ -1,14 +1,18 @@
 """CLI entrypoint for {{ project_name }}."""
 
-import typer
+import cyclopts
 
-app = typer.Typer(help="{{ project_description }}")
+app = cyclopts.App(help="{{ project_description }}")
 
 
-@app.command()
+@app.default
 def hello(name: str = "world") -> None:
-    """Greet someone."""
-    typer.echo(f"Hello, {name}!")
+    """Greet someone.
+
+    Args:
+        name: Name to greet.
+    """
+    print(f"Hello, {name}!")
 
 
 if __name__ == "__main__":
