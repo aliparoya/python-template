@@ -21,8 +21,8 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: {{ python_version }}",
 ]
-{%- if include_cli or include_mcp %}
 dependencies = [
+    "pydantic>=2.0.0",
 {%- if include_cli %}
     "cyclopts>=3.0.0",
 {%- endif %}
@@ -30,9 +30,6 @@ dependencies = [
     "fastmcp>=3.0.0",
 {%- endif %}
 ]
-{%- else %}
-dependencies = []
-{%- endif %}
 
 [dependency-groups]
 dev = [

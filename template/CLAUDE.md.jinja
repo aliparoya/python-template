@@ -37,8 +37,25 @@ docs/                      # Documentation (MkDocs)
 - Ruff for linting and formatting (line-length 100)
 - Google-style docstrings on all public functions, classes, and methods
 - Type annotations on all function signatures
+- Pydantic v2 for data models and validation
 - pytest with asyncio_mode = "auto"
 - prek for pre-commit hook management
+
+## Standard toolkit
+
+When adding functionality, prefer these libraries:
+- **pydantic** — data models, validation, settings
+- **httpx** — async HTTP client
+- **polars** — DataFrames (prefer over pandas). Use **dataframely** for schema validation
+- **throttled-py** — rate limiting (token bucket, sliding window)
+- **Kreuzberg** — text extraction from documents (PDF, DOCX, etc.)
+- **MarkItDown** — file-to-Markdown conversion for LLM pipelines
+{%- if include_cli %}
+- **cyclopts** — CLI framework (Pydantic-native type support)
+{%- endif %}
+{%- if include_mcp %}
+- **fastmcp** — MCP server framework
+{%- endif %}
 
 ## Architecture principles
 
