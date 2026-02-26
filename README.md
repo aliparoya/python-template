@@ -61,6 +61,26 @@ The generated CLAUDE.md is opinionated:
 - Tests cover features, not lines. Five tests for five behaviors beats 280 that break on every refactor.
 - Standard toolkit: polars (not pandas), httpx, throttled-py, Kreuzberg, MarkItDown, pydantic, dataframely.
 
+## Adopting in an existing project
+
+If you have a repo that wasn't generated from this template, paste this into Claude Code:
+
+```
+Adopt the python-template from gh:aliparoya/python-template into this project.
+
+1. Clone the template repo to /tmp and read its CLAUDE.md to understand the conventions.
+2. Determine which optional features apply to this project (CLI, MCP, Docker, docs, PyPI publish) based on what already exists.
+3. Run `uvx copier copy --overwrite` with the right flags into this repo on a new branch.
+4. Merge the generated config into what already exists — keep existing deps and project-specific config, take the template's ruff/ty/pytest/pre-commit/CI/security setup.
+5. Delete files that don't apply and resolve any conflicts.
+6. Run `make verify` and fix anything that fails.
+7. Read the CLAUDE.md that was generated and refactor source code to match its conventions — async I/O, fail-fast error handling, modular files, feature-level tests.
+8. Run `make verify && make test` until everything passes.
+9. Commit the result.
+```
+
+After adoption, `uvx copier update` pulls in future template changes.
+
 ## Updating a project
 
 ```bash
