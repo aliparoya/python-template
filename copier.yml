@@ -8,6 +8,7 @@ _exclude:
   - "{% if not include_docker %}Dockerfile{% endif %}"
   - "{% if not include_docker %}.dockerignore{% endif %}"
   - "{% if not include_cli %}src/{{ project_slug }}/cli.py{% endif %}"
+  - "{% if not include_mcp %}src/{{ project_slug }}/server.py{% endif %}"
   - "{% if not include_pypi_publish %}.github/workflows/release.yml{% endif %}"
   - "{% if not include_docs %}docs{% endif %}"
   - "{% if not include_docs %}mkdocs.yml{% endif %}"
@@ -62,7 +63,12 @@ license:
 include_cli:
   type: bool
   default: false
-  help: "Include a Typer CLI entrypoint?"
+  help: "Include a Cyclopts CLI entrypoint?"
+
+include_mcp:
+  type: bool
+  default: false
+  help: "Include FastMCP server scaffolding?"
 
 include_docker:
   type: bool

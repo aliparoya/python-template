@@ -21,9 +21,14 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: {{ python_version }}",
 ]
-{%- if include_cli %}
+{%- if include_cli or include_mcp %}
 dependencies = [
+{%- if include_cli %}
     "cyclopts>=3.0.0",
+{%- endif %}
+{%- if include_mcp %}
+    "fastmcp>=3.0.0",
+{%- endif %}
 ]
 {%- else %}
 dependencies = []
@@ -44,10 +49,15 @@ docs = [
     "mkdocs-material>=9.5.0",
 ]
 {%- endif %}
-{%- if include_cli %}
+{%- if include_cli or include_mcp %}
 
 [project.scripts]
+{%- if include_cli %}
 {{ project_slug }} = "{{ project_slug }}.cli:app"
+{%- endif %}
+{%- if include_mcp %}
+{{ project_slug }}-mcp = "{{ project_slug }}.server:mcp"
+{%- endif %}
 {%- endif %}
 
 [project.urls]

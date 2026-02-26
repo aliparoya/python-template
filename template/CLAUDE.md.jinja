@@ -39,3 +39,48 @@ docs/                      # Documentation (MkDocs)
 - Type annotations on all function signatures
 - pytest with asyncio_mode = "auto"
 - prek for pre-commit hook management
+
+## Architecture principles
+
+- **Modular code**: break concerns into logical files. No monolithic modules — one responsibility per file.
+- **Async by default**: use `async def` for I/O-bound operations (HTTP calls, file I/O, DB queries). Sync is fine for pure computation.
+- **Fail fast**: raise exceptions immediately on errors. Don't bury exceptions in try/except blocks unless you can actually handle them meaningfully. Let errors bubble up the call stack.
+- **No silent fallbacks**: avoid fallback logic unless required by an external API you can't control. If something fails, the caller should know.
+- **Let exceptions propagate**: only catch exceptions at boundaries (API endpoints, CLI entrypoints, task runners). Interior code should not swallow errors.
+
+## Testing philosophy
+
+- Tests validate **features and behavior**, not implementation details.
+- Prefer 5 tests covering 5 real features over 280 tests checking every line.
+- Test the public API surface, not internal helpers.
+- Don't mock what you can test directly. Mock external services, not your own code.
+- If a test breaks when you refactor internals (without changing behavior), the test was too tightly coupled — fix the test design, not the test.
+{%- if include_mcp %}
+
+## FastMCP reference
+
+Docs: https://gofastmcp.com
+
+```python
+from fastmcp import FastMCP
+
+mcp = FastMCP(name="{{ project_name }}")
+
+@mcp.tool
+async def my_tool(param: str) -> str:
+    """Tool description for the LLM."""
+    return f"Result: {param}"
+
+@mcp.resource("resource://items/{item_id}")
+async def get_item(item_id: str) -> dict:
+    """Parameterized resource."""
+    return {"id": item_id}
+```
+
+Key docs:
+- Tools: https://gofastmcp.com/servers/tools
+- Resources: https://gofastmcp.com/servers/resources
+- Context: https://gofastmcp.com/servers/context
+- Testing: https://gofastmcp.com/patterns/testing
+- Deployment: https://gofastmcp.com/deployment/http
+{%- endif %}
